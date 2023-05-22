@@ -38,20 +38,20 @@ subnet decision
 1) create vpc --CIDR -10.0.0.0/16 
 note: enable dns hostname in vpc settings
 
-Observation: VPC: route-Table, NACL , default sg 
+Observation: VPC: route-Table, NACL, default sg 
 
 2) create subnets 
-dev-private-1a-subnet1 /18 - 10.0.0.0/18---check last ip 10.0.63.254
-dev-private-1b-subnet2 /18 - 10.0.64.0/18---check last ip 10.0.127.254
-dev-private-1c-subnet3 /18 - 10.0.128.0/18---check last ip address 10.0.191.254
+* dev-private-1a-subnet1 /18 - 10.0.0.0/18---check last ip 10.0.63.254
+* dev-private-1b-subnet2 /18 - 10.0.64.0/18---check last ip 10.0.127.254
+* dev-private-1c-subnet3 /18 - 10.0.128.0/18---check last ip address 10.0.191.254
 
-dev-data-1a-subnet1 /21- 10.0.192.0/21--check last ip 10.0.199.254--- 	
-dev-data-1b-subnet2 /21- 10.0.200.0/21--check last ip 10.0.207.254
-dev-data-1c-subnet3 /21- 10.0.208.0/21--check last ip 10.0.215.254
+* dev-data-1a-subnet1 /21- 10.0.192.0/21--check last ip 10.0.199.254--- 	
+* dev-data-1b-subnet2 /21- 10.0.200.0/21--check last ip 10.0.207.254
+* dev-data-1c-subnet3 /21- 10.0.208.0/21--check last ip 10.0.215.254
 
-dev-public-1a-subnet1 /21 - 10.0.216.0/21--check last ip 10.0.223.254
-dev-public-1b-subnet2 /21 - 10.0.224.0/21---check last ip 10.0.231.254
-dev-public-1c-subnet3 /21 - 10.0.232.0/21 --check last ip 10.0.239.254 
+* dev-public-1a-subnet1 /21 - 10.0.216.0/21--check last ip 10.0.223.254
+* dev-public-1b-subnet2 /21 - 10.0.224.0/21---check last ip 10.0.231.254
+* dev-public-1c-subnet3 /21 - 10.0.232.0/21 --check last ip 10.0.239.254 
 note: convert private to public by changing auto-assign public IP assignment
 
 3) create igw and attach to vpc
@@ -59,9 +59,9 @@ note: convert private to public by changing auto-assign public IP assignment
 5) create route tables
 associate public subnets into public-route
 associate private subnets into private-route 
-Edit routes: 
-public route---0.0.0.0/0---igw
-private route---0.0.0.0/0--nat-gw 
+**Edit routes:** 
+* public route---0.0.0.0/0---igw
+* private route---0.0.0.0/0--nat-gw 
 
 0.0.0.0/0----igw---public route----publicSubnet---alb/bastion---
 
