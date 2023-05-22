@@ -7,67 +7,66 @@ by default the name itself suggest vpc is private and all ips addresses are priv
 
 key components of vpc:
 ----------------------
-NAT-GW(will have elastic Ip)
-IG-GW
-VPC - endpoint
+* NAT-GW(will have elastic Ip)
+* IG-GW
+* VPC - endpoint
 
 creating vpc:
 ------------------------------------------------------------------
-we have to give the ipv2_cidr range
-10.0.0.0/25  ---- x.x.x.x/n --- 255.255.255.255/n
-y = 32-n
-2^n no.of IP address will be allocated to vpc
-now we have to divide them into the subnets
+* We have to give the ipv2_cidr range
+* 10.0.0.0/25  ---- x.x.x.x/n --- 255.255.255.255/n
+* y = 32-n
+* 2^n no.of the IP address will be allocated to vpc
+* now we have to divide them into the subnets
 
-generally, we will create these 3 subnets (private subnets, (private-data subnets, and public subnet)
-we will create subnets in all availability zones to make it HA(High availability)
-we will create a private subnet first and we will allocate more IP addresses to it( we are creating it first because 
-since more traffic will be in the private subnet(app subnet) so will allocate more IP's so that we can manage IP's for other subnets if we create less usage ip addresses
+### Generally, we will create these 3 subnets (private subnets, (private, data subnets, and public subnets)
+* we will create subnets in all availability zones to make it HA(High availability)
+* we will create a private subnet first and we will allocate more IP addresses to it( we are creating it first because 
+  since more traffic will be in the private subnet(app subnet) so will allocate more IP's so that we can manage IP's for other subnets if we create less                     usage IP addresses
 first, we end up with a shortage of IP's)
 
 
 steps:
 ==========================
 how to create vpc 
-1) account---region---
-ask: naming convention 
-dev-vpc 
-cidr range :10.0.0.0/16 
-subnet decision 
+* account---region---
+   ask: naming convention 
+   dev-vpc 
+* cidr range :10.0.0.0/16 
+* subnet decision 
 
 1) create vpc --CIDR -10.0.0.0/16 
-note: enable dns hostname in vpc settings
-
-Observation: VPC: route-Table, NACL, default sg 
+   * note: enable dns hostname in vpc settings
 
 2) create subnets 
-* dev-private-1a-subnet1 /18 - 10.0.0.0/18---check last ip 10.0.63.254
-* dev-private-1b-subnet2 /18 - 10.0.64.0/18---check last ip 10.0.127.254
-* dev-private-1c-subnet3 /18 - 10.0.128.0/18---check last ip address 10.0.191.254
+   * dev-private-1a-subnet1 /18 - 10.0.0.0/18---check last ip 10.0.63.254
+   * dev-private-1b-subnet2 /18 - 10.0.64.0/18---check last ip 10.0.127.254
+   * dev-private-1c-subnet3 /18 - 10.0.128.0/18---check last ip address 10.0.191.254
 
-* dev-data-1a-subnet1 /21- 10.0.192.0/21--check last ip 10.0.199.254--- 	
-* dev-data-1b-subnet2 /21- 10.0.200.0/21--check last ip 10.0.207.254
-* dev-data-1c-subnet3 /21- 10.0.208.0/21--check last ip 10.0.215.254
+   * dev-data-1a-subnet1 /21- 10.0.192.0/21--check last ip 10.0.199.254--- 	
+   * dev-data-1b-subnet2 /21- 10.0.200.0/21--check last ip 10.0.207.254
+   * dev-data-1c-subnet3 /21- 10.0.208.0/21--check last ip 10.0.215.254
 
-* dev-public-1a-subnet1 /21 - 10.0.216.0/21--check last ip 10.0.223.254
-* dev-public-1b-subnet2 /21 - 10.0.224.0/21---check last ip 10.0.231.254
-* dev-public-1c-subnet3 /21 - 10.0.232.0/21 --check last ip 10.0.239.254 
+   * dev-public-1a-subnet1 /21 - 10.0.216.0/21--check last ip 10.0.223.254
+   * dev-public-1b-subnet2 /21 - 10.0.224.0/21---check last ip 10.0.231.254
+   * dev-public-1c-subnet3 /21 - 10.0.232.0/21 --check last ip 10.0.239.254 
 note: convert private to public by changing auto-assign public IP assignment
 
 3) create igw and attach to vpc
 4) create nat-gw in a public subnet, observe allocate eip 
 5) create route tables
-associate public subnets into public-route
-associate private subnets into private-route 
+   *    associate public subnets into public-route
+   *    associate private subnets into private-route 
+
 **Edit routes:** 
-* public route---0.0.0.0/0---igw
-* private route---0.0.0.0/0--nat-gw 
+  * public route---0.0.0.0/0---igw
+  * private route---0.0.0.0/0--nat-gw 
 
 0.0.0.0/0----igw---public route----publicSubnet---alb/bastion---
 
 igw---vpc  public route------publicSubnet  nat-gw  privateSubnets
 
-lab: telnet/nc test from Bastion to apache 
+lab: telnet/nc test from Bastion to Apache 
 create timeout and solve it. 
 
 why vpc endpoint:
@@ -92,6 +91,7 @@ vpc endpoint:
 if you want to access aws service within vpc
 * ---Don't go via nat-gw
 * ---create vpc endpoint and map it to the private route table
+
 vpc endpoint types:
 ----------------------
 * 1. Gateway endpoint
